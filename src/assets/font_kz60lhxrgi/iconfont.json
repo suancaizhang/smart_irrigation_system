@@ -1,0 +1,23 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "2116685",
+      "name": "水利行政机关",
+      "font_class": "shuilihangzhengjiguan",
+      "unicode": "e62b",
+      "unicode_decimal": 58923
+    },
+    {
+      "icon_id": "7335563",
+      "name": "灌溉",
+      "font_class": "guangai",
+      "unicode": "eb36",
+      "unicode_decimal": 60214
+    }
+  ]
+}
