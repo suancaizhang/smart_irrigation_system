@@ -28,6 +28,7 @@ const Statistic = ({ loading, visitData }: { loading: boolean; visitData: VisitD
     style={{
       marginBottom: 24,
     }}
+    className={styles.statistic}
   >
     <Row gutter={24}>
       <Col {...topColResponsiveProps}>
@@ -72,19 +73,6 @@ const Statistic = ({ loading, visitData }: { loading: boolean; visitData: VisitD
         </ChartCard>
       </Col>
 
-      <Col {...topColResponsiveProps}>
-        <ChartCard
-          bordered={false}
-          title={
-            <FormattedMessage id="home.statistic.zones" defaultMessage="Total Sales" />
-          }
-          temperature="3"
-          loading={loading}
-          contentHeight={46}
-        >
-          
-        </ChartCard>
-      </Col>
     </Row>
   </Card>
 );

@@ -69,12 +69,12 @@
                 icon: 'file-text',
                 component: './Reports',
               },
-              {
-                path: '/settings',
-                name: 'Settings',
-                icon: 'setting',
-                component: './Settings',
-              },
+              // {
+              //   path: '/settings',
+              //   name: 'Settings',
+              //   icon: 'setting',
+              //   component: './Settings',
+              // },
               // {
               //   path: '/welcome',
               //   name: 'welcome',

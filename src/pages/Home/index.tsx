@@ -158,9 +158,20 @@ class Analysis extends Component<
     return (
       <GridContent>
         <React.Fragment>
-          <WeatherForcast loading={loading} visitData={visitData} />
-          <Statistic loading={loading} visitData={visitData} />
-          <SalesCard
+          {/* <WeatherForcast loading={loading} visitData={visitData} /> */}
+
+          <Row>
+            <Col flex="auto" style={{marginRight: '20px'}}>
+              <Statistic loading={loading} visitData={visitData} />
+              <Statistic loading={loading} visitData={visitData} />
+              <Statistic loading={loading} visitData={visitData} />
+            </Col>
+            <Col flex="400px">
+              <WeatherForcast loading={loading} visitData={visitData} />
+            </Col>  
+          </Row>
+          
+          {/* <SalesCard
             rangePickerValue={rangePickerValue}
             salesData={salesData}
             isActive={this.isActive}
@@ -198,7 +209,7 @@ class Analysis extends Component<
             offlineData={offlineData}
             offlineChartData={offlineChartData}
             handleTabChange={this.handleTabChange}
-          />
+          /> */}
         </React.Fragment>
       </GridContent>
     );

@@ -7,7 +7,7 @@ export type TableListItem = {
   owner: string;
   desc: string;
   callNo: number;
-  status: number;
+  status: string;
   updatedAt: Date;
   createdAt: Date;
   progress: number;
@@ -30,7 +30,7 @@ export type TableListParams = {
   desc?: string;
   key?: number;
   pageSize?: number;
-  currentPage?: number;
+  current?: number;
   filter?: Record<string, any[]>;
   sorter?: Record<string, any>;
 };
