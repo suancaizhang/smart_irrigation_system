@@ -34,3 +34,14 @@ export type TableListParams = {
   filter?: Record<string, any[]>;
   sorter?: Record<string, any>;
 };
+
+export type IProps = {
+  row?: TableListItem;
+  createFormColumns: ProColumns<TableListItem>[]; 
+  updateModalVisible: boolean;
+  stepFormValues?: any;
+  delItem: TableListItem[];
+  onSetRow: (Itype: any) => void; // 侧滑打开详情
+  onEidtCancel: (Itype: boolean) => void;
+  onSetStepFormValues: (Item: any) => void; // 编辑回填数据
+};

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Modal } from 'antd';
+import FormBasicForm from '@/components/FormBasicForm/index';
 
 type CreateFormProps = {
   modalVisible: boolean;
@@ -11,13 +12,16 @@ const CreateForm: React.FC<CreateFormProps> = (props) => {
 
   return (
     <Modal
+      width="1000"
+      centered
       destroyOnClose
-      title="新建规则"
+      title="Add Hardware"
       visible={modalVisible}
       onCancel={() => onCancel()}
       footer={null}
     >
-      {props.children}
+      {/* {props.children} */}
+      <FormBasicForm />
     </Modal>
   );
 };

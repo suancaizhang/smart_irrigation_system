@@ -1,14 +1,14 @@
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, Divider, message, Input, Drawer, Popconfirm } from 'antd';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { PageContainer, FooterToolbar } from '@ant-design/pro-layout';
-import type { ProColumns, ActionType } from '@ant-design/pro-table';
+import type { ProTableProps, ProColumns, ActionType } from '@ant-design/pro-table';
 import ProTable from '@ant-design/pro-table';
 import ProDescriptions from '@ant-design/pro-descriptions';
 import CreateForm from './components/CreateForm';
 import type { FormValueType } from './components/UpdateForm';
 import UpdateForm from './components/UpdateForm';
-import type { TableListItem } from './data.d';
+import type { TableListItem, IProps } from './data.d';
 import { queryRule, updateRule, addRule, removeRule } from './service';
 
 /**
@@ -17,15 +17,15 @@ import { queryRule, updateRule, addRule, removeRule } from './service';
  * @param fields
  */
 const handleAdd = async (fields: TableListItem) => {
-  const hide = message.loading('正在添加');
+  const hide = message.loading('Adding');
   try {
     await addRule({ ...fields });
     hide();
-    message.success('添加成功');
+    message.success('Add a success');
     return true;
   } catch (error) {
     hide();
-    message.error('添加失败请重试！');
+    message.error('Failed to add, please try again!');
     return false;
   }
 };
@@ -76,108 +76,21 @@ const handleRemove = async (selectedRows: TableListItem[]) => {
   }
 };
 
-const TableList: React.FC<{}> = () => {
+const TableList: React.FC<ProTableProps<any, any> & IProps> = (props) => {
   const [createModalVisible, handleModalVisible] = useState<boolean>(false);
-  const [updateModalVisible, handleUpdateModalVisible] = useState<boolean>(false);
-  const [delItemVisible, handleDelItemVisible] = useState<boolean[]>([false]);
-  const [stepFormValues, setStepFormValues] = useState({});
   const actionRef = useRef<ActionType>();
-  const [row, setRow] = useState<TableListItem>();
   const [selectedRowsState, setSelectedRows] = useState<TableListItem[]>([]);
-  const columns: ProColumns<TableListItem>[] = [
-    {
-      title: 'Hardware Number',
-      dataIndex: 'name',
-      // tip: 'Hardware Number是唯一的 key',
-      formItemProps: {
-        rules: [
-          {
-            required: true,
-            message: 'Hardware Number为必填项',
-          },
-        ],
-      },
-      render: (dom, entity) => {
-        return <a onClick={() => setRow(entity)}>{dom}</a>;
-      },
-    },
-    {
-      title: 'MAC',
-      dataIndex: 'desc',
-      valueType: 'textarea',
-    },
-    // {
-    //   title: '服务调用次数',
-    //   dataIndex: 'callNo',
-    //   sorter: true,
-    //   hideInForm: true,
-    //   renderText: (val: string) => `${val} 万`,
-    // },
-    {
-      title: 'Link Status',
-      dataIndex: 'status',
-      hideInForm: true,
-      valueEnum: {
-        0: { text: '关闭', status: 'Default' },
-        1: { text: '运行中', status: 'Processing' },
-        2: { text: '已上线', status: 'Success' },
-        3: { text: '异常', status: 'Error' },
-      },
-    },
-    {
-      title: 'Last Responce',
-      dataIndex: 'updatedAt',
-      sorter: true,
-      valueType: 'dateTime',
-      hideInForm: true,
-      renderFormItem: (item, { defaultRender, ...rest }, form) => {
-        const status = form.getFieldValue('status');
-        if (`${status}` === '0') {
-          return false;
-        }
-        if (`${status}` === '3') {
-          return <Input {...rest} placeholder="请输入异常原因！" />;
-        }
-        return defaultRender(item);
-      },
-    },
-    {
-      title: 'Operation',
-      dataIndex: 'option',
-      valueType: 'option',
-      render: (_, record) => [
-        <a
-          onClick={() => {
-            handleUpdateModalVisible(true);
-            setStepFormValues(record);
-          }}
-        >
-          edit
-        </a>,
-        <Divider type="vertical" />,
-        <Popconfirm
-          title="Are you sure delete this item?"
-          visible={delItemVisible[record.key]}
-          onVisibleChange={() => {
-            handleDelItemVisible([true])
-          }}
-          onConfirm={async () => {
-            await handleRemove([record]);
-            actionRef.current?.reloadAndRest?.();
-          }}
-          onCancel={() => {
-            message.warn('Cancel.')
-          }}
-          okText="Sure"
-          cancelText="Cancel"
-        >
-          <a href="#">delete</a>
-        </Popconfirm>,
-        <Divider type="vertical" />,
-        <a href="">detail</a>,
-      ],
-    },
-  ];
+  
+  
+  useEffect(() => {
+    if (props.delItem.length === 0) {
+      return;
+    }
+    (async function handleRemoveFunction() {
+      await handleRemove(props.delItem);
+      actionRef.current?.reloadAndRest?.();
+    })();
+  }, [props.delItem])
 
   return (
     <PageContainer>
@@ -190,13 +103,13 @@ const TableList: React.FC<{}> = () => {
         }}
         toolBarRender={() => [
           <Button type="primary" onClick={() => handleModalVisible(true)}>
-            <PlusOutlined /> Create
+            <PlusOutlined /> Add
           </Button>,
         ]}
         request={(params, sorter, filter) => {
           return queryRule({ ...params, sorter, filter })
         }}
-        columns={columns}
+        columns={props.columns}
         rowSelection={{
           onChange: (_, selectedRows) => setSelectedRows(selectedRows),
         }}
@@ -232,8 +145,9 @@ const TableList: React.FC<{}> = () => {
         </FooterToolbar>
       )}
       
+      {/* 新建表单 */}
       <CreateForm onCancel={() => handleModalVisible(false)} modalVisible={createModalVisible}>
-        <ProTable<TableListItem, TableListItem>
+        {/* <ProTable<TableListItem, TableListItem>
           onSubmit={async (value) => {
             const success = await handleAdd(value);
             if (success) {
@@ -245,53 +159,59 @@ const TableList: React.FC<{}> = () => {
           }}
           rowKey="key"
           type="form"
-          columns={columns}
-        />
+          columns={props.createFormColumns}
+        /> */}
       </CreateForm>
       
-      {stepFormValues && Object.keys(stepFormValues).length ? (
+      {/* 编辑弹框 */}
+      {props.stepFormValues && Object.keys(props.stepFormValues).length ? (
         <UpdateForm
           onSubmit={async (value) => {
             const success = await handleUpdate(value);
             if (success) {
-              handleUpdateModalVisible(false);
-              setStepFormValues({});
+              props.onEidtCancel(false);
+              props.onSetStepFormValues({}); 
               if (actionRef.current) {
                 actionRef.current.reload();
               }
             }
           }}
           onCancel={() => {
-            handleUpdateModalVisible(false);
-            setStepFormValues({});
+            props.onEidtCancel(false);
+            props.onSetStepFormValues({}); 
           }}
-          updateModalVisible={updateModalVisible}
-          values={stepFormValues}
+          updateModalVisible={props.updateModalVisible}
+          values={props.stepFormValues}
         />
       ) : null}
 
+      {/* 主字段列表详情抽屉     */}
       <Drawer
         width={600}
-        visible={!!row}
+        visible={!!props.row}
         onClose={() => {
-          setRow(undefined);
+          // setRow(undefined);
+          if (props.onSetRow) {
+            props.onSetRow(undefined)
+          }
         }}
         closable={false}
       >
-        {row?.name && (
+        {props.row?.name && (
           <ProDescriptions<TableListItem>
             column={2}
-            title={row?.name}
+            title={props.row?.name}
             request={async () => ({
-              data: row || {},
+              data: props.row || {},
             })}
             params={{
-              id: row?.name,
+              id: props.row?.name,
             }}
-            columns={columns}
+            columns={props.columns}
           />
         )}
       </Drawer>
+
     </PageContainer>
   );
 };

@@ -26,6 +26,7 @@ const checkPermissions = <T, K>(
 ): T | K | React.ReactNode => {
   // 没有判定权限.默认查看所有
   // Retirement authority, return target;
+  console.log(authority)
   if (!authority) {
     return target;
   }

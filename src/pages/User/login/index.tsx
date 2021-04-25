@@ -7,7 +7,7 @@ import {
   UserOutlined,
   WeiboCircleOutlined,
 } from '@ant-design/icons';
-import { Alert, Space, message, Tabs } from 'antd';
+import { Alert, Button, Space, message, Tabs } from 'antd';
 import React, { useState } from 'react';
 import ProForm, { ProFormCaptcha, ProFormCheckbox, ProFormText } from '@ant-design/pro-form';
 import { useIntl, connect, FormattedMessage } from 'umi';
@@ -58,11 +58,30 @@ const Login: React.FC<LoginProps> = (props) => {
           autoLogin: true,
         }}
         submitter={{
-          render: (_, dom) => dom.pop(),
+          render: (_, dom) => {
+            console.log(_);
+            console.log(dom);
+            return [
+              <Button type="primary" style={{width: '100%'}} key="submit" onClick={() => _.form?.submit?.()}>
+                Login
+              </Button>,
+              // <Button  type="primary" style={{width: '100%'}} key="rest" onClick={() => _.form?.submit?.()}>
+              //   Login as Super Admin
+              // </Button>,
+            ];
+          },
           searchConfig: {
             submitText: 'Login',
+            resetText: 'Login as Super Admin',
           },
           submitButtonProps: {
+            loading: submitting,
+            size: 'large',
+            style: {
+              width: '100%',
+            },
+          },
+          resetButtonProps: {
             loading: submitting,
             size: 'large',
             style: {
@@ -96,7 +115,7 @@ const Login: React.FC<LoginProps> = (props) => {
           <LoginMessage
             content={intl.formatMessage({
               id: 'pages.login.accountLogin.errorMessage',
-              defaultMessage: '账户或密码错误（admin/ant.design)',
+              defaultMessage: 'Incorrect email/password',
             })}
           />
         )}
@@ -110,7 +129,7 @@ const Login: React.FC<LoginProps> = (props) => {
               }}
               placeholder={intl.formatMessage({
                 id: 'pages.login.username.placeholder',
-                defaultMessage: '用户名: admin or user',
+                defaultMessage: 'Email',
               })}
               rules={[
                 {
@@ -118,7 +137,7 @@ const Login: React.FC<LoginProps> = (props) => {
                   message: (
                     <FormattedMessage
                       id="pages.login.username.required"
-                      defaultMessage="请输入用户名!"
+                      defaultMessage="Please input your email!"
                     />
                   ),
                 },
@@ -132,7 +151,7 @@ const Login: React.FC<LoginProps> = (props) => {
               }}
               placeholder={intl.formatMessage({
                 id: 'pages.login.password.placeholder',
-                defaultMessage: '密码: ant.design',
+                defaultMessage: 'Password',
               })}
               rules={[
                 {
@@ -140,7 +159,7 @@ const Login: React.FC<LoginProps> = (props) => {
                   message: (
                     <FormattedMessage
                       id="pages.login.password.required"
-                      defaultMessage="请输入密码！"
+                      defaultMessage="Please input your password!"
                     />
                   ),
                 },
@@ -243,8 +262,12 @@ const Login: React.FC<LoginProps> = (props) => {
             style={{
               float: 'right',
             }}
+            onClick={(a: any) => {
+              console.log(a)
+              // _.form?.submit?.()
+            }}
           >
-            <FormattedMessage id="pages.login.forgotPassword" defaultMessage="忘记密码" />
+            <FormattedMessage id="pages.login.accountLogin.super" defaultMessage="Login as Super Admin" />
           </a>
         </div>
       </ProForm>

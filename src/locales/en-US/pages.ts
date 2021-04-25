@@ -1,11 +1,11 @@
 export default {
-  'pages.layouts.userLayout.title':
-    'Ant Design is the most influential web design specification in Xihu district',
+  'pages.login.accountLogin.super': 'Login as Super Admin',
+  'pages.layouts.userLayout.title': 'Intelligent irrigation system',
   'pages.login.accountLogin.tab': 'Account Login',
-  'pages.login.accountLogin.errorMessage': 'Incorrect username/password（admin/ant.design)',
-  'pages.login.username.placeholder': 'Username: admin or user',
-  'pages.login.username.required': 'Please input your username!',
-  'pages.login.password.placeholder': 'Password: ant.design',
+  'pages.login.accountLogin.errorMessage': 'Incorrect email/password',
+  'pages.login.username.placeholder': 'Email',
+  'pages.login.username.required': 'Please input your email!',
+  'pages.login.password.placeholder': 'Password',
   'pages.login.password.required': 'Please input your password!',
   'pages.login.phoneLogin.tab': 'Phone Login',
   'pages.login.phoneLogin.errorMessage': 'Verification Code Error',
