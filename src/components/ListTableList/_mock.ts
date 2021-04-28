@@ -2,13 +2,23 @@
 import type { Request, Response } from 'express';
 import { parse } from 'url';
 import type { TableListItem, TableListParams } from './data.d';
+// import { role } from '@/services/user';
+
+
 
 // mock tableListDataSource
 const genList = (current: number, pageSize: number) => {
   const tableListDataSource: TableListItem[] = [];
-
+  let role = 'superAdmin';
+  let name = `TradeCode `;
+  if (role === 'admin') {
+    name = `用户: lei `  
+  } else if (role === 'superAdmin') {
+    name = `管理员: lei `
+  }
   for (let i = 0; i < pageSize; i += 1) {
     const index = (current - 1) * 10 + i;
+    
     tableListDataSource.push({
       key: index,
       disabled: i % 6 === 0,
@@ -17,7 +27,7 @@ const genList = (current: number, pageSize: number) => {
         'https://gw.alipayobjects.com/zos/rmsportal/eeHMaZBwmTvLdIwMfBpg.png',
         'https://gw.alipayobjects.com/zos/rmsportal/udxAbMEhpwthVVcjLXik.png',
       ][i % 2],
-      name: `TradeCode ${index}`,
+      name: name + index,
       owner: '曲丽丽',
       desc: '这是一段描述',
       callNo: Math.floor(Math.random() * 1000),
@@ -25,6 +35,13 @@ const genList = (current: number, pageSize: number) => {
       updatedAt: new Date(),
       createdAt: new Date(),
       progress: Math.ceil(Math.random() * 100),
+      business: `公司名称 ${index}`,
+      group: `部门`,
+      adminName: `管理员: lei ${index}`,
+      email: `806599967@qq.com`,
+      mobile: `13888888888`,
+      maxUser: 88,
+      role: role === 'superAdmin' ? `admin` : `user`
     });
   }
   tableListDataSource.reverse();

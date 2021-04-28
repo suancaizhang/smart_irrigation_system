@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Form, Button, DatePicker, Input, Modal, Radio, Select, Steps } from 'antd';
+import FormBasicForm from '@/components/FormBasicForm/index';
 
 import type { TableListItem } from '../data.d';
 
@@ -16,6 +17,7 @@ export type UpdateFormProps = {
   onSubmit: (values: FormValueType) => void;
   updateModalVisible: boolean;
   values: Partial<TableListItem>;
+  formType: string;
 };
 const FormItem = Form.Item;
 const { Step } = Steps;
@@ -180,15 +182,15 @@ const UpdateForm: React.FC<UpdateFormProps> = (props) => {
 
   return (
     <Modal
-      width={640}
-      bodyStyle={{ padding: '32px 40px 48px' }}
+      width="1000"
+      centered
       destroyOnClose
-      title="规则配置"
+      title="Edit"
       visible={updateModalVisible}
-      footer={renderFooter()}
+      footer={null}
       onCancel={() => handleUpdateModalVisible()}
     >
-      <Steps style={{ marginBottom: 28 }} size="small" current={currentStep}>
+      {/* <Steps style={{ marginBottom: 28 }} size="small" current={currentStep}>
         <Step title="基本信息" />
         <Step title="配置规则属性" />
         <Step title="设定调度周期" />
@@ -206,7 +208,11 @@ const UpdateForm: React.FC<UpdateFormProps> = (props) => {
         }}
       >
         {renderContent()}
-      </Form>
+      </Form> */}
+
+      <FormBasicForm
+        formType={props.formType}
+      />
     </Modal>
   );
 };

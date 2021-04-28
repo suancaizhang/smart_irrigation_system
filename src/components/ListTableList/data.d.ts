@@ -11,6 +11,13 @@ export type TableListItem = {
   updatedAt: Date;
   createdAt: Date;
   progress: number;
+  business: string;
+  group: string;
+  adminName: string;
+  email: string;
+  mobile: string;
+  maxUser: number;
+  role: string;
 };
 
 export type TableListPagination = {
@@ -41,6 +48,8 @@ export type IProps = {
   updateModalVisible: boolean;
   stepFormValues?: any;
   delItem: TableListItem[];
+  formTitle: string;
+  formType: string;
   onSetRow: (Itype: any) => void; // 侧滑打开详情
   onEidtCancel: (Itype: boolean) => void;
   onSetStepFormValues: (Item: any) => void; // 编辑回填数据

@@ -93,7 +93,12 @@ const TableList: React.FC<ProTableProps<any, any> & IProps> = (props) => {
   }, [props.delItem])
 
   return (
-    <PageContainer>
+    <PageContainer
+      header={{
+        title: false,
+        breadcrumb: undefined
+      }}
+    >
       <ProTable<TableListItem>
         // headerTitle="查询表格"
         actionRef={actionRef}
@@ -146,7 +151,12 @@ const TableList: React.FC<ProTableProps<any, any> & IProps> = (props) => {
       )}
       
       {/* 新建表单 */}
-      <CreateForm onCancel={() => handleModalVisible(false)} modalVisible={createModalVisible}>
+      <CreateForm 
+        onCancel={() => handleModalVisible(false)} 
+        modalVisible={createModalVisible}
+        formTitle={props.formTitle}
+        formType={props.formType}
+      >
         {/* <ProTable<TableListItem, TableListItem>
           onSubmit={async (value) => {
             const success = await handleAdd(value);
@@ -166,6 +176,7 @@ const TableList: React.FC<ProTableProps<any, any> & IProps> = (props) => {
       {/* 编辑弹框 */}
       {props.stepFormValues && Object.keys(props.stepFormValues).length ? (
         <UpdateForm
+          formType={props.formType}
           onSubmit={async (value) => {
             const success = await handleUpdate(value);
             if (success) {

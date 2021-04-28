@@ -1,5 +1,5 @@
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Card, DatePicker, Input, Form, InputNumber, Radio, Select, Tooltip } from 'antd';
+import { Button, Card, DatePicker, Input, Form, InputNumber, Radio, Select, Tooltip, TreeSelect } from 'antd';
 import type { Dispatch } from 'umi';
 import { connect, FormattedMessage, formatMessage } from 'umi';
 import type { FC } from 'react';
@@ -15,11 +15,14 @@ const { TextArea } = Input;
 type PAGE_NAME_UPPER_CAMEL_CASEProps = {
   submitting: boolean;
   dispatch: Dispatch;
+  formType: string;
 };
 
 const PAGE_NAME_UPPER_CAMEL_CASE: FC<PAGE_NAME_UPPER_CAMEL_CASEProps> = (props) => {
   const { submitting } = props;
   const [form] = Form.useForm();
+  const { TreeNode } = TreeSelect;
+  const [groupValue, setGroupValue] = React.useState(undefined);
   const [showPublicUsers, setShowPublicUsers] = React.useState(false);
   const formItemLayout = {
     labelCol: {
@@ -40,6 +43,10 @@ const PAGE_NAME_UPPER_CAMEL_CASE: FC<PAGE_NAME_UPPER_CAMEL_CASEProps> = (props) 
     },
   };
 
+  const onChangeGroup = () => {
+    setGroupValue(groupValue);
+  }
+
   const onFinish = (values: Record<string, any>) => {
     const { dispatch } = props;
     dispatch({
@@ -59,7 +66,15 @@ const PAGE_NAME_UPPER_CAMEL_CASE: FC<PAGE_NAME_UPPER_CAMEL_CASEProps> = (props) 
   };
 
   return (
-    <PageContainer content={<FormattedMessage id="BLOCK_NAME.basic.description" />}>
+    <PageContainer 
+      header={{
+        title: false,
+        breadcrumb: undefined
+      }}
+      style={{
+        width: '800px'
+      }}
+    >
       <Card bordered={false}>
         <Form
           hideRequiredMark
@@ -71,7 +86,125 @@ const PAGE_NAME_UPPER_CAMEL_CASE: FC<PAGE_NAME_UPPER_CAMEL_CASEProps> = (props) 
           onFinishFailed={onFinishFailed}
           onValuesChange={onValuesChange}
         >
-          <FormItem
+          {
+            props.formType === 'admin' &&
+            <>
+              <FormItem
+                {...formItemLayout}
+                label={<FormattedMessage id="BLOCK_NAME.form.business" />}
+                name="business"
+                rules={[
+                  {
+                    required: true,
+                    message: formatMessage({ id: 'BLOCK_NAME.form.business.required' }),
+                  },
+                ]}
+              >
+                <Input placeholder={formatMessage({ id: 'BLOCK_NAME.form.business.placeholder' })} />
+              </FormItem>
+
+              <FormItem
+                {...formItemLayout}
+                label={<FormattedMessage id="BLOCK_NAME.form.group" />}
+                name="group"
+                rules={[
+                  {
+                    required: true,
+                    message: formatMessage({ id: 'BLOCK_NAME.form.group.required' }),
+                  },
+                ]}
+              >
+                <TreeSelect
+                  showSearch
+                  style={{ width: '100%' }}
+                  value={groupValue}
+                  dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}
+                  placeholder="Please select"
+                  allowClear
+                  treeDefaultExpandAll
+                  onChange={onChangeGroup}
+                >
+                  <TreeNode value="parent 1" title="parent 1">
+                    <TreeNode value="parent 1-0" title="parent 1-0">
+                      <TreeNode value="leaf1" title="leaf1" />
+                      <TreeNode value="leaf2" title="leaf2" />
+                    </TreeNode>
+                    <TreeNode value="parent 1-1" title="parent 1-1">
+                      <TreeNode value="leaf3" title={<b style={{ color: '#08c' }}>leaf3</b>} />
+                    </TreeNode>
+                  </TreeNode>
+                </TreeSelect>
+              </FormItem>
+
+              <FormItem
+                {...formItemLayout}
+                label={<FormattedMessage id="BLOCK_NAME.form.name" />}
+                name="name"
+                rules={[
+                  {
+                    required: true,
+                    message: formatMessage({ id: 'BLOCK_NAME.form.name.required' }),
+                  },
+                ]}
+              >
+                <Input placeholder={formatMessage({ id: 'BLOCK_NAME.form.name.placeholder' })} />
+              </FormItem>
+
+              <FormItem
+                {...formItemLayout}
+                label={<FormattedMessage id="BLOCK_NAME.form.email" />}
+                name="email"
+                rules={[
+                  {
+                    required: true,
+                    message: formatMessage({ id: 'BLOCK_NAME.form.email.required' }),
+                  },
+                ]}
+              >
+                <Input placeholder={formatMessage({ id: 'BLOCK_NAME.form.email.placeholder' })} />
+              </FormItem>
+
+              <FormItem
+                {...formItemLayout}
+                label={<FormattedMessage id="BLOCK_NAME.form.mobile" />}
+                name="mobile"
+                rules={[
+                  {
+                    required: true,
+                    message: formatMessage({ id: 'BLOCK_NAME.form.mobile.required' }),
+                  },
+                ]}
+              >
+                <Input placeholder={formatMessage({ id: 'BLOCK_NAME.form.mobile.placeholder' })} />
+              </FormItem>
+
+              <FormItem
+                {...formItemLayout}
+                label={<FormattedMessage id="BLOCK_NAME.form.maxUser" />}
+                name="maxUser"
+                rules={[
+                  {
+                    required: true,
+                    message: formatMessage({ id: 'BLOCK_NAME.form.maxUser.required' }),
+                  },
+                ]}
+              >
+                <Input placeholder={formatMessage({ id: 'BLOCK_NAME.form.maxUser.placeholder' })} type='number' />
+              </FormItem>
+
+              <FormItem {...submitFormLayout} style={{ marginTop: 32 }}>
+                <Button type="primary" htmlType="submit" loading={submitting}>
+                  <FormattedMessage id="BLOCK_NAME.form.submit" />
+                </Button>
+                <Button style={{ marginLeft: 8 }} onClick={() => {
+                  form!.resetFields();
+                }}>
+                  <FormattedMessage id="BLOCK_NAME.form.reset" />
+                </Button>
+              </FormItem>
+            </>
+          }
+          {/* <FormItem
             {...formItemLayout}
             label={<FormattedMessage id="BLOCK_NAME.title.label" />}
             name="title"
@@ -190,7 +323,7 @@ const PAGE_NAME_UPPER_CAMEL_CASE: FC<PAGE_NAME_UPPER_CAMEL_CASEProps> = (props) 
           <FormItem
             {...formItemLayout}
             label={<FormattedMessage id="BLOCK_NAME.public.label" />}
-            help={<FormattedMessage id="BLOCK_NAME.label.help" />}
+            // help={<FormattedMessage id="BLOCK_NAME.label.help" />}
             name="publicType"
           >
             <div>
@@ -231,10 +364,12 @@ const PAGE_NAME_UPPER_CAMEL_CASE: FC<PAGE_NAME_UPPER_CAMEL_CASEProps> = (props) 
             <Button type="primary" htmlType="submit" loading={submitting}>
               <FormattedMessage id="BLOCK_NAME.form.submit" />
             </Button>
-            <Button style={{ marginLeft: 8 }}>
-              <FormattedMessage id="BLOCK_NAME.form.save" />
+            <Button style={{ marginLeft: 8 }} onClick={() => {
+              form!.resetFields();
+            }}>
+              <FormattedMessage id="BLOCK_NAME.form.cancel" />
             </Button>
-          </FormItem>
+          </FormItem> */}
         </Form>
       </Card>
     </PageContainer>

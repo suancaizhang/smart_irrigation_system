@@ -31,11 +31,11 @@ export type HomeProps = {
 };
 
 const Sensors: React.FC<HomeProps> = () => {
-  const [row, setRow] = useState<TableListItem>();
+  const [row, setRow] = useState();
   const [updateModalVisible, handleUpdateModalVisible] = useState<boolean>(false);
   const [stepFormValues, setStepFormValues] = useState({});
   const [delItemVisible, handleDelItemVisible] = useState<boolean[]>([false]);
-  const [delItem, handleDelItem] = useState<TableListItem[]>([]);
+  const [delItem, handleDelItem] = useState([]);
   const columns: ProColumns<TableListItem>[] = [
     {
       title: 'Hardware Number',
@@ -156,6 +156,8 @@ const Sensors: React.FC<HomeProps> = () => {
         updateModalVisible={updateModalVisible}
         stepFormValues={stepFormValues}
         delItem={delItem}
+        formTitle='Add Sensor'
+        formType='sensor'
         onSetRow={() => {
           setRow(undefined)
         }}
